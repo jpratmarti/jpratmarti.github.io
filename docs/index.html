@@ -66,6 +66,35 @@
   #Photography .my_image img,
   #Photography .portfolio_list li .inner img { aspect-ratio: 1 / 1; }
 
+  /* Prints for sale: shop grid inside the portfolio popup */
+  .print_section { clear: both; width: 100%; float: left; margin-top: 80px; padding-top: 50px; border-top: 1px solid rgba(127,127,127,0.25); }
+  .print_head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+  .print_head h3 { margin: 0; font-size: 28px; }
+  .print_lang button { background: none; border: 1px solid rgba(127,127,127,0.4); color: inherit; font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer; opacity: 0.6; }
+  .print_lang button + button { border-left: none; }
+  .print_lang button.active { opacity: 1; border-color: #7ab8b8; color: #7ab8b8; }
+  .print_intro { max-width: 800px; margin-bottom: 12px; }
+  .print_section [lang="ca"] { display: none; }
+  .print_section.ca [lang="en"] { display: none; }
+  .print_section.ca [lang="ca"] { display: revert; }
+  .print_section.ca .print_buy[lang="ca"] { display: inline-block; }
+  .print_shop { margin-top: 40px; }
+  .print_shop h4 { margin: 35px 0 15px; font-size: 20px; }
+  .print_shop h4:first-child { margin-top: 0; }
+  .print_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 20px; }
+  @media (max-width: 1400px) { .print_grid { grid-template-columns: repeat(3, 1fr); } }
+  .print_item { display: flex; flex-direction: column; }
+  .print_item .print_img { position: relative; aspect-ratio: 1 / 1; background: rgba(127,127,127,0.08); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .print_item .print_img img { position: absolute; top: 12px; left: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
+  .print_item h5 { margin: 12px 0 2px; font-size: 16px; }
+  .print_item .print_meta { font-size: 14px; opacity: 0.75; margin-bottom: 10px; }
+  .print_item .print_buy { align-self: flex-start; margin-top: auto; padding: 6px 16px; border: 1px solid #7ab8b8; border-radius: 3px; font-size: 14px; text-decoration: none; transition: all .2s ease; }
+  .print_item .print_buy:hover { background: #7ab8b8; color: #fff; }
+  .print_item.sold .print_img img { opacity: 0.45; }
+  .print_item .sold_badge { position: absolute; top: 10px; right: 10px; padding: 3px 10px; background: #c0392b; color: #fff; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; }
+  @media (max-width: 1040px) { .print_grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 767px) { .print_grid { grid-template-columns: 1fr; } }
+
   /* Card title overlay — hidden on desktop (hover tooltip handles it) */
   .card-title-mobile {
     display: none;
@@ -99,6 +128,24 @@
     #CV .cv-mobile-link { display: block !important; }
   }
 </style>
+
+<script>
+  // Prints for sale: EN / CA language switch (defaults to Catalan for Catalan browsers)
+  document.addEventListener('DOMContentLoaded', function() {
+    var sec = document.getElementById('prints');
+    if (!sec) return;
+    function setLang(lang) {
+      sec.classList.toggle('ca', lang === 'ca');
+      sec.querySelectorAll('.print_lang button').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+    }
+    sec.querySelectorAll('.print_lang button').forEach(function(b) {
+      b.addEventListener('click', function() { setLang(b.getAttribute('data-lang')); });
+    });
+    if ((navigator.language || '').toLowerCase().indexOf('ca') === 0) setLang('ca');
+  });
+</script>
 
 <script>
 	// Hide the default Home section before first paint on deep-link loads
@@ -707,6 +754,7 @@
 															<li><span class="first">Opening</span><span>Friday 6 November 2026, 19:30</span></li>
 															<li><span class="first">On view</span><span>Throughout November 2026</span></li>
 															<li><span class="first">Hours</span><span>Mon, Tue, Thu, Fri, Sat 19:30&ndash;21:00 &middot; Sun 12:00&ndash;14:00</span></li>
+															<li><span class="first">Prints</span><span>Framed prints for sale, &euro;150 (see <em>Prints for sale</em> below the exhibitions)</span></li>
 														</ul>
 													</div>
 												</div>
@@ -858,6 +906,163 @@ That leaves the nape hairs leaping.</p>
 									</li>
 
 								</ul>
+							</div>
+
+							<!-- PRINTS FOR SALE (Mirades en color) -->
+							<div id="prints" class="print_section">
+								<div class="print_head">
+									<h3><span lang="en">Prints for sale</span><span lang="ca">Fotografies a la venda</span></h3>
+									<div class="print_lang"><button type="button" data-lang="en" class="active">EN</button><button type="button" data-lang="ca">CA</button></div>
+								</div>
+								<p class="print_intro" lang="en">The photographs from my exhibition <em>Mirades en color</em> (Sala Paüls, Terrassa, November 2026) are available as framed prints: the fine-art prints on Photo Rag Pearl paper that hung in the exhibition, framed and ready to hang, for <strong>&euro;150</strong> each. All prints come in the same size of black frame with glass and a white passe-partout (mat) around the photograph.</p>
+								<p class="print_intro" lang="ca">Les fotografies de la meva exposició <em>Mirades en color</em> (Sala Paüls, Terrassa, novembre de 2026) estan a la venda emmarcades: són les còpies fine art sobre paper Photo Rag Pearl que es van exposar, emmarcades i a punt per penjar, per <strong>150&nbsp;&euro;</strong> cadascuna. Totes van amb un marc negre amb vidre, de la mateixa mida, i un paspartú blanc al voltant de la fotografia.</p>
+								<!-- TODO: add frame outside dimensions to the sentence above, e.g. "(… &times; … cm)" -->
+								<p class="print_intro" lang="en">To buy one, click <em>Enquire</em> under the photograph or write to <a href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%20(Mirades%20en%20color)">jpratmarti@gmail.com</a>. Framed prints can be picked up in Terrassa or Barcelona at no extra cost. You can also buy the print on its own, without the frame, for &euro;100; if you would like it shipped, just ask and I will check whether shipping to your location is possible.</p>
+								<p class="print_intro" lang="ca">Per comprar-ne una, fes clic a <em>Consulta</em> sota la fotografia o escriu-me a <a href="mailto:jpratmarti@gmail.com?subject=Consulta%20fotografia%20(Mirades%20en%20color)">jpratmarti@gmail.com</a>. Les còpies emmarcades es poden recollir a Terrassa o Barcelona sense cost addicional. També pots comprar només la còpia, sense marc, per 100&nbsp;&euro;; si te l&rsquo;has d&rsquo;enviar, pregunta&rsquo;m i miraré si és possible fer-ne l&rsquo;enviament on ets.</p>
+								<div class="print_shop">
+									<h4>Terrassa</h4>
+									<div class="print_grid">
+										<div class="print_item sold">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/terrassa-01.jpg" loading="lazy" alt="Masia Freixa, Terrassa" /><span class="sold_badge"><span lang="en">Sold</span><span lang="ca">Venuda</span></span></div>
+											<h5>Masia Freixa</h5>
+											<span class="print_meta"><span lang="en">Sold</span><span lang="ca">Venuda</span></span>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/terrassa-02.jpg" loading="lazy" alt="Terrassa Industrial, Terrassa" /></div>
+											<h5>Terrassa Industrial</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Terrassa%20Industrial%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Terrassa%20Industrial%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/terrassa-03.jpg" loading="lazy" alt="Terrassa Modernista, Terrassa" /></div>
+											<h5>Terrassa Modernista</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Terrassa%20Modernista%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Terrassa%20Modernista%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/terrassa-04.jpg" loading="lazy" alt="El Mercat, Terrassa" /></div>
+											<h5>El Mercat</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20El%20Mercat%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20El%20Mercat%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+									</div>
+									<h4><span lang="en">Stockholm</span><span lang="ca">Estocolm</span></h4>
+									<div class="print_grid">
+										<div class="print_item sold">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/stockholm-01.jpg" loading="lazy" alt="Kulturhuset, Stockholm" /><span class="sold_badge"><span lang="en">Sold</span><span lang="ca">Venuda</span></span></div>
+											<h5>Kulturhuset</h5>
+											<span class="print_meta"><span lang="en">Sold</span><span lang="ca">Venuda</span></span>
+										</div>
+										<div class="print_item sold">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/stockholm-02.jpg" loading="lazy" alt="Ropsten, Stockholm" /><span class="sold_badge"><span lang="en">Sold</span><span lang="ca">Venuda</span></span></div>
+											<h5>Ropsten</h5>
+											<span class="print_meta"><span lang="en">Sold</span><span lang="ca">Venuda</span></span>
+										</div>
+									</div>
+									<h4><span lang="en">Copenhagen</span><span lang="ca">Copenhaguen</span></h4>
+									<div class="print_grid">
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/copenhagen-01.jpg" loading="lazy" alt="Nyhavn Broen, Copenhagen" /></div>
+											<h5>Nyhavn Broen</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Nyhavn%20Broen%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Nyhavn%20Broen%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item sold">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/copenhagen-02.jpg" loading="lazy" alt="Brygge, Copenhagen" /><span class="sold_badge"><span lang="en">Sold</span><span lang="ca">Venuda</span></span></div>
+											<h5>Brygge</h5>
+											<span class="print_meta"><span lang="en">Sold</span><span lang="ca">Venuda</span></span>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/copenhagen-03.jpg" loading="lazy" alt="København H, Copenhagen" /></div>
+											<h5>København H</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20K%C3%B8benhavn%20H%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20K%C3%B8benhavn%20H%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/copenhagen-04.jpg" loading="lazy" alt="Den Røde Plads, Copenhagen" /></div>
+											<h5>Den Røde Plads</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Den%20R%C3%B8de%20Plads%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Den%20R%C3%B8de%20Plads%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+									</div>
+									<h4>Chicago</h4>
+									<div class="print_grid">
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-01.jpg" loading="lazy" alt="Pullman National Historical Park, Chicago" /></div>
+											<h5>Pullman National Historical Park</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Pullman%20National%20Historical%20Park%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Pullman%20National%20Historical%20Park%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-02.jpg" loading="lazy" alt="Flamingo Sculpture, Chicago" /></div>
+											<h5>Flamingo Sculpture</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Flamingo%20Sculpture%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Flamingo%20Sculpture%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-03.jpg" loading="lazy" alt="35th Street Pedestrian Bridge, Chicago" /></div>
+											<h5>35th Street Pedestrian Bridge</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%2035th%20Street%20Pedestrian%20Bridge%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%2035th%20Street%20Pedestrian%20Bridge%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item sold">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-04.jpg" loading="lazy" alt="E. 54th Street &amp; S. Greenwood Avenue, Chicago" /><span class="sold_badge"><span lang="en">Sold</span><span lang="ca">Venuda</span></span></div>
+											<h5>E. 54th Street &amp; S. Greenwood Avenue</h5>
+											<span class="print_meta"><span lang="en">Sold</span><span lang="ca">Venuda</span></span>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-05.jpg" loading="lazy" alt="Lake Point Tower, Chicago" /></div>
+											<h5>Lake Point Tower</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Lake%20Point%20Tower%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Lake%20Point%20Tower%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-06.jpg" loading="lazy" alt="47th Street &amp; Woodlawn Avenue, Chicago" /></div>
+											<h5>47th Street &amp; Woodlawn Avenue</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%2047th%20Street%20%26%20Woodlawn%20Avenue%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%2047th%20Street%20%26%20Woodlawn%20Avenue%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-07.jpg" loading="lazy" alt="Irving Park Road &amp; Ravenswood Avenue, Chicago" /></div>
+											<h5>Irving Park Road &amp; Ravenswood Avenue</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Irving%20Park%20Road%20%26%20Ravenswood%20Avenue%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Irving%20Park%20Road%20%26%20Ravenswood%20Avenue%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-08.jpg" loading="lazy" alt="The Corn Cobs, Chicago" /></div>
+											<h5>The Corn Cobs</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20The%20Corn%20Cobs%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20The%20Corn%20Cobs%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-09.jpg" loading="lazy" alt="Smart Bar, Chicago" /></div>
+											<h5>Smart Bar</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Smart%20Bar%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Smart%20Bar%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+										<div class="print_item">
+											<div class="print_img"><img src="img/Mirades_en_color/prints/chicago-10.jpg" loading="lazy" alt="Edible Beef Tallow (S. Morgan Street &amp; W. 38th Street), Chicago" /></div>
+											<h5>Edible Beef Tallow (S. Morgan Street &amp; W. 38th Street)</h5>
+											<span class="print_meta"><span lang="en">&euro;150 framed</span><span lang="ca">150&nbsp;&euro; amb marc</span></span>
+											<a class="print_buy" lang="en" href="mailto:jpratmarti@gmail.com?subject=Print%20enquiry%3A%20Edible%20Beef%20Tallow%20%28S.%20Morgan%20Street%20%26%20W.%2038th%20Street%29%20%28Mirades%20en%20color%29">Enquire</a>
+											<a class="print_buy" lang="ca" href="mailto:jpratmarti@gmail.com?subject=Consulta%3A%20Edible%20Beef%20Tallow%20%28S.%20Morgan%20Street%20%26%20W.%2038th%20Street%29%20%28Mirades%20en%20color%29">Consulta</a>
+										</div>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
